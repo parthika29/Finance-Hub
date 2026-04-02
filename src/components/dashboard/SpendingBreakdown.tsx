@@ -47,7 +47,7 @@ const SpendingBreakdown = () => {
                   boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
                   padding: "8px 12px",
                 }}
-                formatter={(value: number) => [`$${value.toLocaleString()}`, ""]}
+                formatter={(value: number) => [`₹${value.toLocaleString("en-IN")}`, ""]}
               />
             </PieChart>
           </ResponsiveContainer>
