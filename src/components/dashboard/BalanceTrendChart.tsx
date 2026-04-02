@@ -20,7 +20,7 @@ const BalanceTrendChart = () => (
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(220, 15%, 90%)" vertical={false} />
           <XAxis dataKey="month" tick={{ fontSize: 12, fill: "hsl(220, 10%, 46%)" }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fontSize: 12, fill: "hsl(220, 10%, 46%)" }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
+          <YAxis tick={{ fontSize: 12, fill: "hsl(220, 10%, 46%)" }} axisLine={false} tickLine={false} tickFormatter={v => `₹${(v / 1000).toFixed(0)}k`} />
           <Tooltip
             contentStyle={{
               backgroundColor: "hsl(0, 0%, 100%)",
@@ -29,7 +29,7 @@ const BalanceTrendChart = () => (
               boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
               padding: "12px 16px",
             }}
-            formatter={(value: number) => [`$${value.toLocaleString()}`, ""]}
+            formatter={(value: number) => [`₹${value.toLocaleString("en-IN")}`, ""]}
             labelStyle={{ fontWeight: 600, marginBottom: 4 }}
           />
           <Area type="monotone" dataKey="income" stroke="hsl(152, 60%, 42%)" strokeWidth={2.5} fill="url(#incomeGrad)" name="Income" />

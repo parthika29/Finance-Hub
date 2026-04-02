@@ -47,7 +47,7 @@ const SpendingBreakdown = () => {
                   boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
                   padding: "8px 12px",
                 }}
-                formatter={(value: number) => [`$${value.toLocaleString()}`, ""]}
+                formatter={(value: number) => [`₹${value.toLocaleString("en-IN")}`, ""]}
               />
             </PieChart>
           </ResponsiveContainer>
@@ -59,7 +59,7 @@ const SpendingBreakdown = () => {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
-                  <span className="text-sm font-semibold text-foreground">${item.value.toLocaleString()}</span>
+                  <span className="text-sm font-semibold text-foreground">₹{item.value.toLocaleString("en-IN")}</span>
                 </div>
                 <div className="mt-1 h-1.5 w-full rounded-full bg-muted overflow-hidden">
                   <div

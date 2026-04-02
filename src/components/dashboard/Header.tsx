@@ -1,12 +1,18 @@
 import { useFinance } from "@/context/FinanceContext";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Shield, Eye, Download } from "lucide-react";
+import { Shield, Eye, Download, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { useEffect, useState } from "react";
 
 const Header = () => {
   const { role, setRole, transactions } = useFinance();
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const exportCSV = () => {
     const headers = "Date,Description,Amount,Category,Type\n";
@@ -34,6 +40,15 @@ const Header = () => {
         </p>
       </div>
       <div className="flex items-center gap-3">
+        <Button
+          variant="outline"
+          size="icon"
+          className="h-8 w-8"
+          onClick={() => setDark(d => !d)}
+          title={dark ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </Button>
         <Button variant="outline" size="sm" className="gap-2" onClick={exportCSV}>
           <Download className="h-4 w-4" />
           <span className="hidden sm:inline">Export</span>
