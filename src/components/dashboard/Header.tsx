@@ -1,12 +1,18 @@
 import { useFinance } from "@/context/FinanceContext";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Shield, Eye, Download } from "lucide-react";
+import { Shield, Eye, Download, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { useEffect, useState } from "react";
 
 const Header = () => {
   const { role, setRole, transactions } = useFinance();
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const exportCSV = () => {
     const headers = "Date,Description,Amount,Category,Type\n";
