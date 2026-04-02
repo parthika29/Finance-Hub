@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { TrendingUp, TrendingDown, PieChart, Lightbulb, ArrowRight } from "lucide-react";
 
 const formatCurrency = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(n);
 
 const InsightsSection = () => {
   const { transactions, totalIncome, totalExpenses } = useFinance();

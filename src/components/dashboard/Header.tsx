@@ -40,6 +40,15 @@ const Header = () => {
         </p>
       </div>
       <div className="flex items-center gap-3">
+        <Button
+          variant="outline"
+          size="icon"
+          className="h-8 w-8"
+          onClick={() => setDark(d => !d)}
+          title={dark ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </Button>
         <Button variant="outline" size="sm" className="gap-2" onClick={exportCSV}>
           <Download className="h-4 w-4" />
           <span className="hidden sm:inline">Export</span>

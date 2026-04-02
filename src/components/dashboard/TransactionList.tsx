@@ -10,7 +10,7 @@ import AddTransactionDialog from "./AddTransactionDialog";
 import { Badge } from "@/components/ui/badge";
 
 const formatCurrency = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(n);
 
 const TransactionList = () => {
   const { filteredTransactions, filters, setFilters, role, deleteTransaction } = useFinance();

@@ -29,7 +29,7 @@ const BalanceTrendChart = () => (
               boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
               padding: "12px 16px",
             }}
-            formatter={(value: number) => [`$${value.toLocaleString()}`, ""]}
+            formatter={(value: number) => [`₹${value.toLocaleString("en-IN")}`, ""]}
             labelStyle={{ fontWeight: 600, marginBottom: 4 }}
           />
           <Area type="monotone" dataKey="income" stroke="hsl(152, 60%, 42%)" strokeWidth={2.5} fill="url(#incomeGrad)" name="Income" />
